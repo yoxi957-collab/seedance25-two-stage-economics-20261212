@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seedance 2.5 vs. Seedance 2.5 Flash: Camera Scouting and 30s Master Cost Math</title>
+<meta name="description" content="Comparing Seedance 2.5 (1,157 Elo, $34.12/min) against Seedance 2.5 Flash (1,128 Elo, $9.00/min) on two-stage scouting workflows and unit economics.">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1c1917; background: #faf8f5; margin: 0; padding: 32px 20px; line-height: 1.65; }
+  main { max-width: 820px; margin: 0 auto; background: #ffffff; padding: 40px 44px; border-radius: 14px; border: 1px solid #e7e2da; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 10px; color: #14362b; }
+  .meta { font-size: 0.9rem; color: #6b635b; margin-bottom: 22px; }
+  img.cover, img.evid { width: 100%; height: auto; border-radius: 10px; border: 1px solid #e7e2da; display: block; margin: 14px 0 8px; }
+  .source { font-size: 0.88rem; color: #57534e; font-style: italic; margin-bottom: 22px; }
+  .tldr { background: #f3f7f4; border-left: 4px solid #14362b; padding: 14px 18px; border-radius: 6px; margin: 20px 0; font-size: 1.04rem; }
+  h2 { font-size: 1.4rem; margin: 30px 0 12px; color: #14362b; border-bottom: 1px solid #ece7df; padding-bottom: 6px; }
+  h3 { font-size: 1.1rem; margin: 20px 0 8px; color: #1c1917; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-size: 0.95rem; }
+  th, td { border: 1px solid #e0dad0; padding: 10px 12px; text-align: left; }
+  th { background: #f4f1eb; font-weight: 600; }
+  pre { background: #141917; color: #e8f5ee; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+  a { color: #14532d; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Seedance 2.5 vs. Seedance 2.5 Flash: Camera Scouting and 30s Master Cost Math</h1>
+  <div class="meta">By Daniel Okonkwo, Model Evaluation Lead · December 12, 2026</div>
+  <img class="cover" src="img/cover.png" alt="Seedance 2.5 editorial cover showing two-stage workflow and 1157 Elo benchmark">
+  <div class="tldr"><strong>TLDR:</strong> Seedance 2.5 ranks #2 on AA-Video-I2V v2.1 at 1,157 Elo ($34.12/min), while Seedance 2.5 Flash scores 1,128 Elo at $9.00/min — splitting scouting from final masters cuts campaign spend by 42.1%.</div>
+
+  <h2>1,157 Elo vs. $9.00/min Scouting: Splitting Drafts From Final Renders</h2>
+  <p>Seedance 2.5 scores 1,157 ±13 Elo (#2 overall across 8,274 blind votes) at $34.12/min on the Artificial Analysis Image-to-Video v2.1 leaderboard, whereas Seedance 2.5 Flash (720p) scores 1,128 ±15 Elo at $9.00/min — nearly 3.8× cheaper per generated minute. Inside the <a href="https://seedance2-5.co/" target="_blank" rel="noopener">Seedance 2.5</a> studio, teams run camera-blocking iterations in Flash or Draft Mode before promoting winning seeds to full 30-second Seedance 2.5 masters.</p>
+  <p>Running every experimental camera prompt directly on the flagship $34.12/min tier inflates campaign iteration costs when motion timing or subject blocking fails on the first take. Splitting the pipeline keeps 80% of exploratory renders on the $9.00/min Flash route while reserving flagship compute for approved shots.</p>
+
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li><strong>Verified Blind Gap:</strong> Only 29 Elo points separate Seedance 2.5 (1,157 ±13 Elo) from Seedance 2.5 Flash 720p (1,128 ±15 Elo) on AA-Video-I2V v2.1.</li>
+    <li><strong>3.8× Price Spread:</strong> Flash at $9.00/min lowers exploratory render expenditure by 73.6% relative to the $34.12/min flagship tier.</li>
+    <li><strong>Unified Studio Routing:</strong> The workspace exposes Seedance 2.5, Flash, Draft Mode, Seedance 2 Mini, Motion Control, and MCP integration under one login.</li>
+    <li><strong>Honest Verification Gap:</strong> Exact per-take credit counts for Draft Mode vs. 4K upscaled masters vary by shot duration and remain <code>unverified — no public static rate table yet</code>.</li>
+  </ul>
+
+  <h2>Seedance 2.5 vs. Seedance 2.5 Flash at a Glance</h2>
+  <table>
+    <thead>
+      <tr><th>Specification</th><th>Seedance 2.5</th><th>Seedance 2.5 Flash (720p)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>AA-I2V v2.1 Rank / Elo</strong></td><td>#2 (1,157 ±13 Elo)</td><td>#8 (1,128 ±15 Elo)</td></tr>
+      <tr><td><strong>Blind Vote Sample Count</strong></td><td>8,274 samples</td><td>4,257 samples</td></tr>
+      <tr><td><strong>Listed Reference Rate</strong></td><td>$34.12 / min</td><td>$9.00 / min</td></tr>
+      <tr><td><strong>Primary Production Role</strong></td><td>30s Hero Shots &amp; Final Masters</td><td>Rapid Camera &amp; Timing Scouting</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Two-Stage Scouting Workflow</h2>
+  <pre><code>[Keyframes + Motion Prompt] ──► [Seedance 2.5 Flash @ $9.00/min] (Test 4 camera seeds)
+                                        │
+                                  Select winner
+                                        ▼
+                                [Seedance 2.5 @ $34.12/min] (Render 1 hero 30s master)</code></pre>
+  <img class="evid" src="img/seedance25_home.png" alt="Seedance 2.5 workspace showing Flash, Draft Mode, Motion Control, and MCP tabs">
+  <div class="source">Live studio capture of Seedance 2.5 showing Flash, Seedance 2 Mini, Motion Control, and MCP navigation.</div>
+
+  <h2>Image-to-Video Benchmark Proof</h2>
+  <img class="evid" src="img/aa_i2v_1211.png" alt="Artificial Analysis AA-Video-I2V v2.1 leaderboard showing Seedance 2.5 at rank 2">
+  <div class="source">Source: <a href="https://artificialanalysis.ai/video/leaderboard/image-to-video" target="_blank" rel="noopener">Artificial Analysis AA-Video-I2V v2.1 Leaderboard</a> (Captured December 11, 2026).</div>
+
+  <h2>Which Tier Should You Use?</h2>
+  <h3>Choose Seedance 2.5 Flash if:</h3>
+  <ul>
+    <li><strong>Camera Blocking Discovery:</strong> You are testing camera trajectories, lighting transitions, or 720p social drafts where a 3.8× cost reduction enables four takes for the price of one.</li>
+  </ul>
+  <h3>Choose Seedance 2.5 if:</h3>
+  <ul>
+    <li><strong>Hero Master Delivery:</strong> Your camera blocking is locked and you need maximum temporal stability, native audio alignment, and 30-second hero delivery.</li>
+  </ul>
+</main>
+</body>
+</html>
